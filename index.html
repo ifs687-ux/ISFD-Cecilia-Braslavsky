@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISFD Cecilia Braslavsky</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Poppins',sans-serif;background:#f8f9fa;margin:0;}
+.navbar{background:#003366;}
+.navbar-brand img{height:45px;margin-right:10px;}
+.navbar-dark .navbar-nav .nav-link{color:#fff !important;}
+.navbar-dark .navbar-nav .nav-link:hover{color:#ffc107 !important;}
+.carousel-inner img{height:400px;object-fit:cover;border-radius:10px;}
+section{padding:40px 0;}
+footer{background:#003366;color:#fff;text-align:center;padding:20px;}
+.editable[contenteditable="true"]{outline:2px dashed #007bff;background:#fffbe8;}
+#adminPanel{display:none;position:fixed;bottom:10px;right:10px;z-index:999;background:#e9f2ff;padding:15px;border-radius:8px;box-shadow:0 0 8px rgba(0,0,0,.2);}
+#toolbar{display:none;position:fixed;top:10px;left:50%;transform:translateX(-50%);background:#fff;border:1px solid #ccc;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.15);padding:5px;z-index:9999;}
+#toolbar button{border:none;background:none;margin:0 4px;cursor:pointer;}
+h2,h3,h4,h5{color:#003366;}
+.card-title{color:#003366;}
+.btn-primary{background:#003366;border:none;}
+</style>
+</head>
+
+<body>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="index.html"><img src="https://via.placeholder.com/80x40?text=Logo" alt="">ISFD Cecilia Braslavsky</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Carreras</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="matematica.html">Profesorado de Matemática</a></li>
+            <li><a class="dropdown-item" href="lengua.html">Profesorado de Lengua y Literatura</a></li>
+            <li><a class="dropdown-item" href="biologia.html">Profesorado de Biología</a></li>
+            <li><a class="dropdown-item" href="historia.html">Profesorado de Historia</a></li>
+            <li><a class="dropdown-item" href="educacionfisica.html">Profesorado de Educación Física</a></li>
+            <li><a class="dropdown-item" href="educacionespecial.html">Profesorado de Educación Especial</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="formacion.html">Formación Continua</a></li>
+        <li class="nav-item"><a class="nav-link" href="investigacion.html">Investigación</a></li>
+        <li class="nav-item"><a class="nav-link" href="apoyo.html">Apoyo Pedagógico</a></li>
+        <li class="nav-item"><a class="nav-link" href="organizaciones.html">Org. Sociocomunitarias</a></li>
+        <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">Gestión</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Modal Login -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-primary text-white"><h5 class="modal-title">Acceso de Gestión</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <form id="loginForm">
+          <div class="mb-3"><label class="form-label">Usuario</label><input type="text" class="form-control" id="usuario" required></div>
+          <div class="mb-3"><label class="form-label">Contraseña</label><input type="password" class="form-control" id="clave" required></div>
+          <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toolbar -->
+<div id="toolbar">
+  <button onclick="execCmd('bold')"><b>B</b></button>
+  <button onclick="execCmd('italic')"><i>I</i></button>
+  <button onclick="execCmd('underline')"><u>U</u></button>
+  <button onclick="execCmd('justifyLeft')">⟸</button>
+  <button onclick="execCmd('justifyCenter')">≡</button>
+  <button onclick="execCmd('justifyRight')">⟹</button>
+  <input type="color" onchange="execCmdWithArg('foreColor',this.value)">
+  <select onchange="execCmdWithArg('fontSize',this.value)">
+    <option value="3">Tamaño</option>
+    <option value="2">Pequeño</option>
+    <option value="3">Normal</option>
+    <option value="5">Grande</option>
+  </select>
+</div>
+
+<!-- Contenido -->
+<section class="container mt-4">
+  <h2 class="editable" contenteditable="false">Bienvenidos al Instituto Superior de Formación Docente Cecilia Braslavsky</h2>
+  <div id="carouselInicio" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner" id="inicioImages">
+      <div class="carousel-item active"><img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1200" class="d-block w-100"></div>
+    </div>
+  </div>
+  <p class="editable mt-3" contenteditable="false">Este instituto promueve la formación docente innovadora, inclusiva y comprometida con la realidad educativa actual.</p>
+</section>
+
+<!-- Panel de Gestión -->
+<div id="adminPanel">
+  <button class="btn btn-success btn-sm" onclick="enableEditing()">✏️ Activar edición</button>
+  <button class="btn btn-primary btn-sm" onclick="saveChanges()">💾 Guardar cambios</button>
+  <button class="btn btn-warning btn-sm" onclick="addImage()">🖼️ Cambiar imagen</button>
+  <button class="btn btn-danger btn-sm" onclick="logout()">🚪 Salir</button>
+  <input type="file" id="fileInput" style="display:none" accept="image/*">
+</div>
+
+<footer>
+  <p>© 2025 Instituto Superior de Formación Docente Cecilia Braslavsky</p>
+  <p><a href="#">Facebook</a> | <a href="#">Instagram</a> | <a href="#">YouTube</a></p>
+</footer>
+
+<script>
+// --- Login ---
+document.getElementById('loginForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  if(document.getElementById('usuario').value==='admin' && document.getElementById('clave').value==='braslavsky2025'){
+    localStorage.setItem('modoGestion','true');
+    document.getElementById('adminPanel').style.display='block';
+    document.querySelectorAll('.editable').forEach(e=>e.setAttribute('contenteditable','true'));
+    alert('Modo gestión activado');
+    bootstrap.Modal.getInstance(document.getElementById('loginModal')).hide();
+  } else {
+    alert('Credenciales incorrectas');
+  }
+});
+
+// --- Logout ---
+function logout(){
+  localStorage.removeItem('modoGestion');
+  document.querySelectorAll('.editable').forEach(e=>e.setAttribute('contenteditable','false'));
+  document.getElementById('adminPanel').style.display='none';
+  alert('Modo gestión desactivado');
+}
+
+// --- Toolbar ---
+let currentEditable=null;
+document.querySelectorAll('.editable').forEach(el=>{
+  el.addEventListener('focus',()=>{
+    currentEditable=el;
+    const tb=document.getElementById('toolbar');
+    tb.style.display='block';
+  });
+  el.addEventListener('blur',()=>setTimeout(()=>{document.getElementById('toolbar').style.display='none';},200));
+});
+function execCmd(cmd){document.execCommand(cmd,false,null);}
+function execCmdWithArg(cmd,arg){document.execCommand(cmd,false,arg);}
+
+// --- Cambiar imagen ---
+function addImage(){
+  const fileInput=document.getElementById('fileInput');
+  fileInput.click();
+  fileInput.onchange=()=>{
+    const file=fileInput.files[0];
+    const reader=new FileReader();
+    reader.onload=function(){
+      const imgHTML=`<div class='carousel-item active'><img src='${reader.result}' class='d-block w-100'></div>`;
+      document.getElementById('inicioImages').innerHTML=imgHTML;
+      saveChanges();
+      alert('Imagen actualizada');
+    };
+    reader.readAsDataURL(file);
+  };
+}
+
+// --- Guardado ---
+function saveChanges(){
+  const data={
+    html:document.body.innerHTML
+  };
+  localStorage.setItem('isfdData',JSON.stringify(data));
+  alert('Cambios guardados');
+}
+
+// --- Restaurar ---
+window.addEventListener('DOMContentLoaded',()=>{
+  const saved=localStorage.getItem('isfdData');
+  if(saved){
+    const data=JSON.parse(saved);
+    document.body.innerHTML=data.html;
+  }
+  if(localStorage.getItem('modoGestion')==='true'){
+    document.getElementById('adminPanel').style.display='block';
+    document.querySelectorAll('.editable').forEach(e=>e.setAttribute('contenteditable','true'));
+  }
+});
+</script>
+</body>
+</html>
